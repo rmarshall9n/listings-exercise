@@ -9,11 +9,16 @@ use App\Http\Resources\BranchResource;
 use App\Http\Resources\ListingResource;
 use App\Models\Branch;
 use App\Models\Listing;
+use App\Queries\SavedSearchAlertQuery;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class ListingController extends Controller
 {
+    public function __construct(
+        private readonly SavedSearchAlertQuery $alerts
+    ) {}
+
     /**
      * List live listings, with optional filters.
      */
@@ -53,6 +58,7 @@ class ListingController extends Controller
             'branches' => BranchResource::collection(Branch::query()->orderBy('name')->get()),
             'propertyTypes' => PropertyType::options(),
             'filters' => $request->only('property_type', 'max_price', 'min_bedrooms', 'region'),
+            'alertCount' => $this->alerts->countForUser($request->user()),
         ]);
     }
 

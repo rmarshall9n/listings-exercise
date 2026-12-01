@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\PropertyType;
 use App\Models\Branch;
 use App\Models\Listing;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -16,6 +17,7 @@ class ListingPageTest extends TestCase
 
     public function test_index_renders_only_live_listings(): void
     {
+        User::factory()->create();
         $branch = Branch::factory()->create();
         Listing::factory(3)->live()->for($branch)->create();
         Listing::factory(2)->draft()->for($branch)->create();
@@ -31,6 +33,7 @@ class ListingPageTest extends TestCase
 
     public function test_index_filters_by_property_type(): void
     {
+        User::factory()->create();
         $branch = Branch::factory()->create();
         Listing::factory(2)->live()->for($branch)->create(['property_type' => PropertyType::Flat]);
         Listing::factory(4)->live()->for($branch)->create(['property_type' => PropertyType::Detached]);
@@ -42,6 +45,7 @@ class ListingPageTest extends TestCase
 
     public function test_index_filters_by_max_price(): void
     {
+        User::factory()->create();
         Listing::factory()->live()->create(['price' => 200_000]);
         Listing::factory()->live()->create(['price' => 500_000]);
 
@@ -52,6 +56,7 @@ class ListingPageTest extends TestCase
 
     public function test_index_filters_by_region(): void
     {
+        User::factory()->create();
         $wanted = Branch::factory()->create(['region' => 'Manchester']);
         $other = Branch::factory()->create(['region' => 'Leeds']);
         Listing::factory(2)->live()->for($wanted)->create();
@@ -68,6 +73,7 @@ class ListingPageTest extends TestCase
      */
     public function test_index_provides_flat_branch_and_property_type_props(): void
     {
+        User::factory()->create();
         Branch::factory(3)->create();
 
         $this->get('/')
@@ -84,6 +90,7 @@ class ListingPageTest extends TestCase
 
     public function test_index_passes_current_filters_back_to_the_page(): void
     {
+        User::factory()->create();
         $this->get('/?max_price=300000&min_bedrooms=2')
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
@@ -94,6 +101,7 @@ class ListingPageTest extends TestCase
 
     public function test_index_treats_blank_filters_as_absent(): void
     {
+        User::factory()->create();
         Listing::factory(2)->live()->create();
 
         $this->get('/?max_price=&min_bedrooms=&property_type=&region=')
@@ -109,6 +117,7 @@ class ListingPageTest extends TestCase
 
     public function test_index_paginates_deterministically_when_listed_at_ties(): void
     {
+        User::factory()->create();
         $listedAt = now()->subDay();
         Listing::factory(6)->live()->create(['listed_at' => $listedAt]);
 
