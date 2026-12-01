@@ -22,7 +22,7 @@ class SavedSearchController extends Controller
     {
         $user = $request->user();
 
-        $perPage = $request->integer('per_page', 15);
+        $perPage = max(1, min(100, $request->integer('per_page', 15)));
 
         $savedSearches = $this->savedSearches->paginateForUser($user, $perPage);
 

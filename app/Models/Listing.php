@@ -56,9 +56,6 @@ class Listing extends Model
     protected function casts(): array
     {
         return [
-            'price' => 'integer',
-            'bedrooms' => 'integer',
-            'bathrooms' => 'integer',
             'property_type' => PropertyType::class,
             'status' => ListingStatus::class,
             'listed_at' => 'datetime',

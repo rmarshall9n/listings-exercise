@@ -11,6 +11,7 @@ const props = defineProps({
     branches: { type: Array, required: true },
     propertyTypes: { type: Array, required: true },
     filters: { type: Object, required: true },
+    alertCount: { type: Number, required: true },
 });
 
 const processing = ref(false);
@@ -120,6 +121,12 @@ function saveSearch() {
                 class="text-sm text-slate-500 underline-offset-2 hover:underline"
             >
                 View saved searches
+            </Link>
+            <Link
+                href="/alerts"
+                class="text-sm text-slate-500 underline-offset-2 hover:underline"
+            >
+                View {{ alertCount }} alerts
             </Link>
         </div>
 
